@@ -1,3 +1,14 @@
+## Table of Contents
+
+- [Self parameters](#self-parameters)
+- [Immutable types](#immutable-types)
+- [Upcasting](#upcasting)
+- [Module-scope state](#module-scope-state)
+- [Reference equality](#reference-equality)
+- ["Why is [some function] not available?"](#why-is-some-function-not-available)
+- [Web/Node.js API](webnodejs-api)
+- [Reacting to a hot-reload](#reacting-to-a-hot-reload)
+
 ## Self parameters
 
 In case you get tired of constantly wiring the `Self` node to your TSU functions, you can enable the `Use Self Parameter` setting in `Project Settings`. Whatever name you put into `Self Parameter Name` will have the `DefaultToSelf` metadata assigned to it, which means wiring that parameter will become optional. Note that changing these settings mean you'll have to recompile all your existing TSU blueprints.
