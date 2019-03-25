@@ -1,8 +1,8 @@
-#### Self parameters
+## Self parameters
 
 In case you get tired of constantly wiring the `Self` node to your TSU functions, you can enable the `Use Self Parameter` setting in `Project Settings`. Whatever name you put into `Self Parameter Name` will have the `DefaultToSelf` metadata assigned to it, which means wiring that parameter will become optional. Note that changing these settings mean you'll have to recompile all your existing TSU blueprints.
 
-#### Immutable types
+## Immutable types
 
 Certain types in Blueprint, such as `Vector`, `Rotator` and `Transform` are marked as immutable. You'll see this represented in their typings as having `readonly` properties. This means that they can never be modified.
 
@@ -10,7 +10,7 @@ In Blueprint itself this never really becomes an issue, since you always "break"
 
 In TypeScript however this leads to something as simple as `player.position.x = 5` becoming disallowed, and instead you have to do `player.position = player.position.withX(5);`.
 
-#### Upcasting
+## Upcasting
 
 You can do upcasting with the help of `instanceof` and TypeScript's control flow analysis.
 
@@ -23,7 +23,7 @@ export function tryJump(actor: Actor) {
 }
 ```
 
-#### Module-scope state
+## Module-scope state
 
 You might be tempted to store state in the module-scope of a file, like...
 
@@ -42,7 +42,7 @@ export function foo(thing: BP_Thing) {
 }
 ```
 
-#### Reference equality
+## Reference equality
 
 Because of how TSU is implemented, equality between references can be potentially dangerous. So something like...
 
@@ -66,7 +66,7 @@ export function test(player: BP_Player) {
 }
 ```
 
-#### "Why is [some function] not available?"
+## "Why is [some function] not available?"
 
 Certain nodes/functions in Blueprint are bespoke, and not available in the reflection API that TSU relies on. This include nodes like `Add Static Mesh Component`, `Timeline` and `Delay`.
 
@@ -85,11 +85,11 @@ Also remember that you can always wrap missing functionality inside a Blueprint 
 
 If there's anything you feel is missing or is inconvenient then please feel free to [open an issue][isu] about it.
 
-#### Web/Node.js API
+## Web/Node.js API
 
 TSU only implements a minimal subset of the API's that JavaScript developers might be familiar with, like `console.log` and `setTimeout`. As such, stuff like [WebSocket][wbs] or other [web API's][wap] are not available. The same applies to any Node.js API's you might usually reach for, like `fs`, `path` or `process`.
 
-#### Reacting to a hot-reload
+## Reacting to a hot-reload
 
 If for whatever reason you would like to perform something at the time of a hot-reload, you can have your Blueprint class implement the `TsuHotReloadListenerInterface` under `Edit Class Settings`. This will give you access to the `Post Hot Reload` event in your Blueprint graph.
 
