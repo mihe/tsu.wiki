@@ -1,1 +1,1 @@
-Welcome to the tsu wiki!
+- [Quirks](https://github.com/mihe/tsu/wiki/Quirks)
