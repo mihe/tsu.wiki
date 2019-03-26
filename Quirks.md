@@ -77,6 +77,8 @@ export function test(player: BP_Player) {
 }
 ```
 
+Also note that because of this, using object references as keys for maps is inadvisable.
+
 ## "Why is [some function] not available?"
 
 Certain nodes/functions in Blueprint are bespoke, and not available in the reflection API that TSU relies on. This include nodes like `Add Static Mesh Component`, `Timeline` and `Delay`.
