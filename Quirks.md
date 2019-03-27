@@ -65,13 +65,13 @@ Also note that because of this, using object references as keys for maps is inad
 
 While debugging you might encounter certain Blueprint properties where its type is `Proxy`. This is due to implementation details with regards to struct and array properties. At runtime [proxies](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Proxy) are completely transparent, but when debugging you will (unfortunately) see its real `Proxy` type. If you're already familiar with proxies you might be inclined to look at its `[[Target]]` property in hopes of seeing the actual underlying property, but you should instead look for the `actualObject` or `actualArray` property inside the `[[Handler]]` property of the proxy.
 
-Example of a struct property when debugging in Visual Studio Code (with the desired property marked in red):
+Example of a struct property (with the desired property marked in red):
 
-![Struct in VS Code](https://user-images.githubusercontent.com/4884246/55078874-610e7080-509b-11e9-998f-8976313ef230.png)
+![struct example](https://user-images.githubusercontent.com/4884246/55078874-610e7080-509b-11e9-998f-8976313ef230.png)
 
-Example of an array property when debugging in Visual Studio Code (with the desired property marked in red):
+Example of an array property (with the desired property marked in red):
 
-![Array in VS Code](https://user-images.githubusercontent.com/4884246/55077280-a0d35900-5097-11e9-9c1e-ded80138bef7.png)
+![array example](https://user-images.githubusercontent.com/4884246/55077280-a0d35900-5097-11e9-9c1e-ded80138bef7.png)
 
 ## Module-scope state
 
