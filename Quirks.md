@@ -3,8 +3,9 @@
 - [Self parameters](#self-parameters)
 - [Immutable types](#immutable-types)
 - [Upcasting](#upcasting)
-- [Module-scope state](#module-scope-state)
 - [Reference equality](#reference-equality)
+- [Debugging and proxies](#debugging-and-proxies)
+- [Module-scope state](#module-scope-state)
 - ["Why is [some function] not available?"](#why-is-some-function-not-available)
 - [Web/Node.js API](webnodejs-api)
 - [Reacting to a hot-reload](#reacting-to-a-hot-reload)
@@ -28,28 +29,9 @@ You can do upcasting with the help of `instanceof` and TypeScript's control flow
 ```ts
 export function tryJump(actor: Actor) {
     actor.jump(); // Error: Property 'jump' does not exist on type 'Actor'
-    if (actor instanceof ACharacter) {
+    if (actor instanceof Character) {
         actor.jump(); // OK!
     }
-}
-```
-
-## Module-scope state
-
-You might be tempted to store state in the module-scope of a file, like...
-
-```ts
-let count = 0;
-export function foo(thing: BP_Thing) {
-    console.log(count++);
-}
-```
-
-... but keep in mind that the context in which things are executed might get reset at any moment. Exported functions in TSU are assumed to be "pure", in the sense that they don't rely on any persistent state within the JavaScript context itself. Instead, do something like...
-
-```ts
-export function foo(thing: BP_Thing) {
-    console.log(thing.count++);
 }
 ```
 
@@ -78,6 +60,37 @@ export function test(player: BP_Player) {
 ```
 
 Also note that because of this, using object references as keys for maps is inadvisable.
+
+## Debugging and proxies
+
+While debugging you might encounter certain Blueprint properties where its type is `Proxy`. This is due to implementation details with regards to struct and array properties. At runtime [proxies](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Proxy) are completely transparent, but when debugging you will (unfortunately) see its real `Proxy` type. If you're already familiar with proxies you might be inclined to look at its `[[Target]]` property in hopes of seeing the actual underlying property, but you should instead look for the `actualObject` or `actualArray` property inside the `[[Handler]]` property of the proxy.
+
+Example of a struct property when debugging in Visual Studio Code (with the desired property marked in red):
+
+![Struct in VS Code](https://user-images.githubusercontent.com/4884246/55078874-610e7080-509b-11e9-998f-8976313ef230.png)
+
+Example of an array property when debugging in Visual Studio Code (with the desired property marked in red):
+
+![Array in VS Code](https://user-images.githubusercontent.com/4884246/55077280-a0d35900-5097-11e9-9c1e-ded80138bef7.png)
+
+## Module-scope state
+
+You might be tempted to store state in the module-scope of a file, like...
+
+```ts
+let count = 0;
+export function foo(thing: BP_Thing) {
+    console.log(count++);
+}
+```
+
+... but keep in mind that the context in which things are executed might get reset at any moment (due to hot-reloading or other factors). Exported functions in TSU are assumed to be "pure", in the sense that they don't rely on any persistent state within the JavaScript context itself. Instead, do something like...
+
+```ts
+export function foo(thing: BP_Thing) {
+    console.log(thing.count++);
+}
+```
 
 ## "Why is [some function] not available?"
 
