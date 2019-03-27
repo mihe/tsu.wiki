@@ -59,7 +59,7 @@ export function test(player: BP_Player) {
 }
 ```
 
-Also note that because of this, using object references as keys for maps is inadvisable, as is using `Array` methods like `indexOf` or `includes`.
+Also note that because of this, using object references as keys for `Map` is inadvisable, as is using `Array` methods like `indexOf` or `includes`.
 
 ## Debugging proxies
 
