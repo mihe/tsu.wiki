@@ -4,7 +4,7 @@
 - [Immutable types](#immutable-types)
 - [Upcasting](#upcasting)
 - [Reference equality](#reference-equality)
-- [Debugging and proxies](#debugging-and-proxies)
+- [Debugging proxies](#debugging-proxies)
 - [Module-scope state](#module-scope-state)
 - ["Why is [some function] not available?"](#why-is-some-function-not-available)
 - [Web/Node.js API](webnodejs-api)
@@ -61,7 +61,7 @@ export function test(player: BP_Player) {
 
 Also note that because of this, using object references as keys for maps is inadvisable.
 
-## Debugging and proxies
+## Debugging proxies
 
 While debugging you might encounter certain Blueprint properties where its type is `Proxy`. This is due to implementation details with regards to struct and array properties. At runtime [proxies](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Proxy) are completely transparent, but when debugging you will (unfortunately) see its real `Proxy` type. If you're already familiar with proxies you might be inclined to look at its `[[Target]]` property in hopes of seeing the actual underlying property, but you should instead look for the `actualObject` or `actualArray` property inside the `[[Handler]]` property of the proxy.
 
