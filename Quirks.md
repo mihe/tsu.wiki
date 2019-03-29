@@ -12,7 +12,9 @@
 
 ## Self parameters
 
-In case you get tired of constantly wiring the `Self` node to your TSU functions, you can enable the `Use Self Parameter` setting in `Project Settings`. Whatever name you put into `Self Parameter Name` will have the `DefaultToSelf` metadata assigned to it, which means wiring that parameter will become optional. Note that changing these settings mean you'll have to recompile all your existing TSU blueprints.
+In case you get tired of constantly wiring the `Self` node to your TSU functions, you can enable the `Use Self Parameter` setting in `Project Settings -> Plugins -> TypeScript for Unreal`. Whatever name you put into `Self Parameter Name` will have the `DefaultToSelf` metadata assigned to it, which means wiring that parameter will become optional.
+
+Note that you can **not** use the parameter name `self` or `this`, because those are reserved by Blueprint and TypeScript respectively. Also note that changing these settings mean you'll have to recompile all your existing TSU blueprints.
 
 ## Immutable types
 
