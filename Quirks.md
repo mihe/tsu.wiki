@@ -3,6 +3,7 @@
 - [Self parameters](#self-parameters)
 - [Immutable types](#immutable-types)
 - [Reference equality](#reference-equality)
+- [Extension methods](#extension-methods)
 - [Debugging proxies](#debugging-proxies)
 - [Module-scope state](#module-scope-state)
 - ["Why is [some function] not available?"](#why-is-some-function-not-available)
@@ -48,6 +49,49 @@ export function test(player: BP_Player) {
 ```
 
 Also note that because of this, using references as keys for `Map` is inadvisable, as is using `Array` methods like `indexOf` or `includes` when dealing with arrays of references.
+
+## Extension methods
+
+One of the fundamental features of TSU is what's commonly referred to as "extension methods" in other languages. They allow you to extend the API of an existing class without directly modifying it. TSU implements this by assuming that any method inside a `UBlueprintFunctionLibrary` is an extension to the type of its first argument.
+
+As an example, let's take the `Vector2D` type. Without any extension methods at all, the typings for it would look something like:
+
+```ts
+declare class Vector2D {
+    readonly x: number;
+    readonly y: number;
+}
+```
+
+... and then you would have to use the operations found in `KismetMathLibrary`:
+
+```ts
+export function translate(origin: Vector2D, offset: Vector2D) {
+    return KismetMathLibrary.addVector2D(origin, offset);
+}
+```
+
+This can get quite verbose after a while, and doesn't look very nice when you start chaining operations. TSU therefore takes all the library methods that has `Vector2D` as its first argument and adds them to the `Vector2D` type, like so:
+
+```ts
+declare class Vector2D {
+    readonly x: number;
+    readonly y: number;
+
+    /** Returns addition of Vector A and Vector B (A + B) */
+    add(b: Vector2D): Vector2D;
+
+    // Plus a bunch more extension methods...
+}
+```
+
+As you can see the first argument is gone, and the comment doesn't perfectly reflect the parameters anymore. Also, the name of the method has been trimmed down to remove redundancy. Now we're now able to do this instead:
+
+```ts
+export function translate(origin: Vector2D, offset: Vector2D) {
+    return origin.add(offset);
+}
+```
 
 ## Debugging proxies
 
