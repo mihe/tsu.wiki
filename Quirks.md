@@ -57,11 +57,11 @@ If you're already familiar with proxies you might be inclined to look at its `[[
 
 Example of a struct property (with the desired property marked in red):
 
-![struct example](https://user-images.githubusercontent.com/4884246/55078874-610e7080-509b-11e9-998f-8976313ef230.png)
+![struct example](https://user-images.githubusercontent.com/4884246/55275200-e59f0000-52e2-11e9-8906-d995f1760b33.png)
 
 Example of an array property (with the desired property marked in red):
 
-![array example](https://user-images.githubusercontent.com/4884246/55077280-a0d35900-5097-11e9-9c1e-ded80138bef7.png)
+![array example](https://user-images.githubusercontent.com/4884246/55275201-e6d02d00-52e2-11e9-8fe1-5d6461e63905.png)
 
 ## Module-scope state
 
@@ -95,7 +95,7 @@ component.registerComponent();
 parent.addOwnedComponent(component);
 ```
 
-In the case of `Delay`, you can instead use `setTimeout`. Keep in mind though that `Delay` in Blueprint will simply stop the execution if there is an ongoing delay, whereas `setTimeout` will create an additional delay instead.
+In the case of `Delay`, you can instead use the global function `setTimeout`. Keep in mind though that `Delay` in Blueprint will simply stop the execution if there is an ongoing delay, whereas `setTimeout` will create an additional delay instead.
 
 Also remember that you can always wrap missing functionality inside a Blueprint function and call that from TypeScript instead.
 
