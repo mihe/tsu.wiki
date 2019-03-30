@@ -2,7 +2,6 @@
 
 - [Self parameters](#self-parameters)
 - [Immutable types](#immutable-types)
-- [Upcasting](#upcasting)
 - [Reference equality](#reference-equality)
 - [Debugging proxies](#debugging-proxies)
 - [Module-scope state](#module-scope-state)
@@ -23,19 +22,6 @@ Certain types in Blueprint, such as `Vector`, `Rotator` and `Transform` are mark
 In Blueprint itself this never really becomes an issue, since you always "break" and "make" those types if you want to modify a specific property on them, meaning you always create new instances instead of modifying existing ones.
 
 In TypeScript however this leads to something as simple as `player.position.x = 5` becoming disallowed, and instead you have to do `player.position = player.position.withX(5);`.
-
-## Upcasting
-
-You can do upcasting with the help of `instanceof` and TypeScript's control flow analysis.
-
-```ts
-export function tryJump(actor: Actor) {
-    actor.jump(); // Error: Property 'jump' does not exist on type 'Actor'
-    if (actor instanceof Character) {
-        actor.jump(); // OK!
-    }
-}
-```
 
 ## Reference equality
 
