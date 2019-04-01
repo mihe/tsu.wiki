@@ -7,7 +7,7 @@
 - [Debugging proxies](#debugging-proxies)
 - [Module-scope state](#module-scope-state)
 - ["Why is [some function] not available?"](#why-is-some-function-not-available)
-- [Web/Node.js API](webnodejs-api)
+- [Web/Node.js APIs](webnodejs-api)
 - [Reacting to a hot-reload](#reacting-to-a-hot-reload)
 
 ## Self parameters
@@ -145,7 +145,7 @@ Also remember that you can always wrap missing functionality inside a Blueprint 
 
 If there's anything you feel is missing or is inconvenient then please feel free to [open an issue][isu] about it.
 
-## Web/Node.js API
+## Web/Node.js APIs
 
 TSU only implements a minimal subset of the APIs that JavaScript developers might be familiar with, like `console.log` and `setTimeout`. As such, stuff like [WebSocket][wbs] or other [web APIs][wap] are not available. The same applies to any Node.js APIs you might usually reach for, like `fs`, `path` or `process`.
 
