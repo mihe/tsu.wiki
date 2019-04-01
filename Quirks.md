@@ -147,7 +147,7 @@ If there's anything you feel is missing or is inconvenient then please feel free
 
 ## Web/Node.js API
 
-TSU only implements a minimal subset of the API's that JavaScript developers might be familiar with, like `console.log` and `setTimeout`. As such, stuff like [WebSocket][wbs] or other [web API's][wap] are not available. The same applies to any Node.js API's you might usually reach for, like `fs`, `path` or `process`.
+TSU only implements a minimal subset of the APIs that JavaScript developers might be familiar with, like `console.log` and `setTimeout`. As such, stuff like [WebSocket][wbs] or other [web APIs][wap] are not available. The same applies to any Node.js APIs you might usually reach for, like `fs`, `path` or `process`.
 
 ## Reacting to a hot-reload
 
