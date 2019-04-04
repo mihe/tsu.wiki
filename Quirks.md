@@ -1,3 +1,5 @@
+Here are some implementation details and inherent quirks with mapping TypeScript to Blueprint that you should probably be aware of if you're going to develop with TypeScript for Unreal.
+
 ## Table of Contents
 
 - [Self parameters](#self-parameters)
